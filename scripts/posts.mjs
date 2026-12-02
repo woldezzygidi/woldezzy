@@ -234,6 +234,8 @@ function clean(html, slug) {
     ],
   };
   for (const [a, b] of (EDITS[slug] || [])) h = h.split(a).join(b);
+  // Old masterclass post carried a personal phone number; replace the sign-up line.
+  h = h.replace(/PS:[^<]{0,80}WhatsApp[^<]*<a [^>]*whatsapp[^>]*>[^<]*<\/a>[^<\n]*/i, 'PS: This masterclass ran in July 2018 and is now closed. For SEO help today, <a href="/contact/">get in touch</a>.');
   // Capitalise sentence starts that lost their opener ("Furthermore, the X" → "the X")
   h = h.replace(/(<p>|[.!?]\s+)([a-z])/g, (m, pre, c) => pre + c.toUpperCase());
 
