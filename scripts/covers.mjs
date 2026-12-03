@@ -75,6 +75,21 @@ const M = {
     <rect x="200" y="420" width="240" height="90" rx="4" fill="${ACC}" opacity=".95"/>
     <line x1="320" y1="40" x2="320" y2="600" stroke="${ACC}" stroke-width="5"/>
     <circle cx="320" cy="40" r="12" fill="${ACC}"/>`,
+  // Shortlist: a stack of applications; only the tailored few cross the screening line
+  shortlist: () => {
+    let cards = '';
+    const hits = new Set([3, 9, 14]);
+    for (let r = 0; r < 4; r++) for (let c = 0; c < 5; c++) {
+      const i = r * 5 + c, x = 40 + c * 112, y = 60 + r * 118;
+      const on = hits.has(i);
+      cards += `<rect x="${x}" y="${y}" width="84" height="100" rx="4" fill="${on ? ACC : 'none'}" stroke="${on ? ACC : PAPER}" stroke-width="3" opacity="${on ? '.95' : '.35'}"/>`;
+      for (let l = 0; l < 3; l++) cards += `<line x1="${x + 14}" y1="${y + 26 + l * 22}" x2="${x + 70 - l * 12}" y2="${y + 26 + l * 22}" stroke="${on ? INK : PAPER}" stroke-width="3" opacity="${on ? '.8' : '.3'}"/>`;
+    }
+    return `${cards}
+    <line x1="20" y1="560" x2="620" y2="560" stroke="${ACC}" stroke-width="5"/>
+    <circle cx="20" cy="560" r="10" fill="${ACC}"/>
+    <rect x="200" y="600" width="84" height="100" rx="4" fill="${ACC}"/><rect x="304" y="600" width="84" height="100" rx="4" fill="${ACC}" opacity=".85"/><rect x="408" y="600" width="84" height="100" rx="4" fill="${ACC}" opacity=".7"/>`;
+  },
   // Dark funnel: funnel whose lower half dissolves into unmeasured noise
   darkfunnel: () => {
     let dots = '';
@@ -216,6 +231,7 @@ const MOTIF = {
   'entities-not-keywords-ai-recognition': M.entities,
   'fault-lines-ai-search-platforms-llms-txt': M.faultlines,
   'state-of-ownership-elevatech-summit-london': M.ownership,
+  'why-i-built-getshortlisted-tailor-your-cv-for-uk-jobs': M.shortlist,
   'the-dark-funnel-why-your-traffic-charts-started-lying-to-you': M.darkfunnel,
   'how-to-start-a-career-in-product-marketing-in-the-uk-part-1': () => M.series(1),
   'starting-a-career-in-ppm-part-2': () => M.series(2),
