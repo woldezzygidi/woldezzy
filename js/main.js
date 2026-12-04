@@ -110,7 +110,7 @@ function initNav() {
       toggle.focus();
     }
   };
-  const mq = window.matchMedia('(min-width: 720px)');
+  const mq = window.matchMedia('(min-width: 960px)');
   const onMq = (e) => { if (e.matches) setOpen(false); };
 
   toggle.addEventListener('click', onToggle);

@@ -63,7 +63,7 @@
 }
 .nav__list {
   display: flex;
-  gap: var(--s-6);
+  gap: clamp(20px, 2.4vw, var(--s-6));
 }
 .nav__link {
   position: relative;
@@ -73,6 +73,7 @@
   letter-spacing: var(--tracking-mono);
   text-transform: uppercase;
   color: var(--fg-mute);
+  white-space: nowrap; /* "Hire me" stays on one line */
   padding-block: var(--s-3);
   transition: color var(--t-fast) var(--ease);
 }
@@ -135,7 +136,9 @@ html[data-theme="light"] .theme-toggle__sun  { display: block; }
   transform: translateY(0) rotate(-45deg);
 }
 
-@media (max-width: 719px) {
+/* Below 960px the seven nav labels no longer fit on one line beside the
+   brand, so the header switches to the menu button and drawer. */
+@media (max-width: 959px) {
   .header__inner {
     grid-template-columns: 1fr auto;
     grid-template-areas: "brand end";
@@ -447,7 +450,7 @@ html.theme-transition * {
 .reveal-group > .reveal { transition-delay: calc(var(--i, 0) * 60ms); }
 
 /* Underline draw-in for nav on desktop */
-@media (min-width: 720px) {
+@media (min-width: 960px) {
   .nav__link::after {
     content: "";
     position: absolute;
