@@ -33,27 +33,26 @@
 }
 
 .brand {
+  justify-self: start;
+  position: relative;
   display: inline-flex;
   align-items: center;
-  gap: 10px;
-  font-family: var(--font-display);
-  font-size: var(--t-md);
-  font-weight: var(--w-heading);
-  color: var(--fg);
-  letter-spacing: var(--tracking-snug);
-  line-height: 1;
+  flex: none;
+  border-radius: 50%;
 }
-.brand__avatar { display: block; width: 32px; height: 32px; flex: none; border-radius: 50%; overflow: hidden; background: var(--bg-mute); outline: 1px solid var(--rule); outline-offset: -1px; }
-.brand__avatar img { display: block; width: 32px; height: 32px; }
-.brand__name { display: inline-flex; align-items: baseline; gap: 2px; }
+.brand__avatar { display: block; width: 40px; height: 40px; flex: none; border-radius: 50%; overflow: hidden; background: var(--bg-mute); outline: 1px solid var(--rule); outline-offset: -1px; transition: transform var(--dur-fast, .2s) ease; }
+.brand__avatar img { display: block; width: 40px; height: 40px; }
+.brand:hover .brand__avatar { transform: scale(1.05); }
+/* Accent dot sits on the avatar's edge, like a status badge */
 .brand__dot {
-  width: 6px;
-  height: 6px;
+  position: absolute;
+  right: -1px;
+  bottom: 1px;
+  width: 10px;
+  height: 10px;
   border-radius: 50%;
   background: var(--accent);
-  display: inline-block;
-  margin-inline-start: 4px;
-  transform: translateY(-2px);
+  box-shadow: 0 0 0 2px var(--bg);
 }
 
 /* Primary nav */
@@ -143,7 +142,7 @@ html[data-theme="light"] .theme-toggle__sun  { display: block; }
     grid-template-columns: 1fr auto;
     grid-template-areas: "brand end";
   }
-  .brand { grid-area: brand; }
+  .brand { grid-area: brand; justify-self: start; }
   .header__end { grid-area: end; }
   .header__inner { grid-template-rows: var(--header-h); grid-auto-rows: 0; }
   .nav-toggle { display: inline-block; }
