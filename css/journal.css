@@ -20,6 +20,7 @@
 /* Body */
 .post__body { margin-bottom: var(--s-9); }
 .post__body img { border-radius: 4px; background: var(--bg-mute); }
+.post__body video { display: block; width: 100%; height: auto; border-radius: 4px; background: var(--bg-mute); }
 .post__body figure { margin-block: var(--s-7); }
 .post__body h2 { scroll-margin-top: calc(var(--header-h) + var(--s-4)); }
 .post__body ol, .post__body ul { padding-inline-start: var(--s-6); }
