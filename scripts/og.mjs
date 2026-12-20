@@ -79,7 +79,6 @@ const card = ({ photo, pos, kicker, title, sub, big }, cls = '') => `<!doctype h
       <div class="who">'Wole Oduwole<span>SEO and GEO strategist · woldezzy.xyz</span></div>
     </div>
   </div>
-  <div class="rule"></div>
 </div></body></html>`;
 
 const esc = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;');
