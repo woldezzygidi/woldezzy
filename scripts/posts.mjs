@@ -336,7 +336,7 @@ for (const p of posts) {
     desc: d,
     path: `/journal/${p.slug}/`,
     ogType: 'article',
-    ogImage: `https://woldezzy.xyz/public/images/covers/${p.slug}.jpg`,
+    ogImage: `https://woldezzy.xyz/public/images/og/posts/${p.slug}.jpg`,
     priority: tier === 'featured' ? '0.7' : '0.3',
     noindex: tier === 'archive',
     schema: {

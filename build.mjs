@@ -112,7 +112,7 @@ const urls = [];
 for (const file of pages) {
   const { meta, body } = parseFragment(readFileSync(file, 'utf8'));
   const canonical = SITE + meta.path;
-  const ogImage = meta.ogImage || `${SITE}/public/images/og-home.jpg`;
+  const ogImage = meta.ogImage || `${SITE}/public/images/og/home.jpg`;
   const schema = meta.schema ? JSON.stringify(meta.schema, null, 0) : '';
 
   let html = shell
