@@ -47,8 +47,7 @@ html, body { width: 1200px; height: 630px; background: #0A0908; color: #F5F0E6; 
 .photo img { width: 100%; height: 100%; object-fit: cover; display: block; filter: saturate(.92) contrast(1.03); }
 .photo::after { content: ''; position: absolute; inset: 0; background: linear-gradient(90deg, #0A0908 0%, rgba(10,9,8,.5) 7%, rgba(10,9,8,0) 24%); }
 .text { position: absolute; left: 72px; top: 64px; bottom: 60px; width: 640px; display: flex; flex-direction: column; }
-.kicker { font-size: 19px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: #E8623F; display: flex; align-items: center; gap: 14px; }
-.kicker::before { content: ''; width: 34px; height: 2px; background: #E8623F; }
+.kicker { font-size: 19px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: #E8623F; }
 h1 { margin-top: 40px; font-size: 70px; line-height: 1.02; font-weight: 600; letter-spacing: -0.035em; }
 h1.big { font-size: 96px; letter-spacing: -0.04em; }
 h1 em { font-style: italic; font-weight: 500; color: #F5F0E6; }
