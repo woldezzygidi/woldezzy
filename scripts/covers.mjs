@@ -75,6 +75,19 @@ const M = {
     <rect x="200" y="420" width="240" height="90" rx="4" fill="${ACC}" opacity=".95"/>
     <line x1="320" y1="40" x2="320" y2="600" stroke="${ACC}" stroke-width="5"/>
     <circle cx="320" cy="40" r="12" fill="${ACC}"/>`,
+  // Intent: a scatter of passing traffic; only the few that want it reach the target
+  intent: () => {
+    let dots = '';
+    const pts = [[40,90],[120,60],[200,130],[70,210],[160,250],[260,70],[30,330],[230,300],[110,380],[300,200],[60,470],[190,440],[280,380],[140,540],[40,600],[250,560],[320,480],[90,300],[210,520],[330,120]];
+    pts.forEach(([x,y]) => { dots += `<circle cx="${x}" cy="${y}" r="9" fill="none" stroke="${PAPER}" stroke-width="3" opacity=".35"/>`; });
+    const hits = [[300,200],[280,380],[320,480]];
+    let paths = '';
+    hits.forEach(([x,y]) => { paths += `<path d="M${x} ${y} Q 430 ${(y+340)/2} 500 340" fill="none" stroke="${ACC}" stroke-width="3" stroke-dasharray="2 10" stroke-linecap="round"/><circle cx="${x}" cy="${y}" r="10" fill="${ACC}"/>`; });
+    return `${dots}${paths}
+    <circle cx="520" cy="340" r="110" fill="none" stroke="${PAPER}" stroke-width="3" opacity=".5"/>
+    <circle cx="520" cy="340" r="70" fill="none" stroke="${PAPER}" stroke-width="3" opacity=".75"/>
+    <circle cx="520" cy="340" r="30" fill="${ACC}"/>`;
+  },
   // Shortlist: a stack of applications; only the tailored few cross the screening line
   shortlist: () => {
     let cards = '';
@@ -232,6 +245,7 @@ const MOTIF = {
   'fault-lines-ai-search-platforms-llms-txt': M.faultlines,
   'state-of-ownership-elevatech-summit-london': M.ownership,
   'why-i-built-getshortlisted-tailor-your-cv-for-uk-jobs': M.shortlist,
+  'traffic-problem-or-intent-problem': M.intent,
   'the-dark-funnel-why-your-traffic-charts-started-lying-to-you': M.darkfunnel,
   'how-to-start-a-career-in-product-marketing-in-the-uk-part-1': () => M.series(1),
   'starting-a-career-in-ppm-part-2': () => M.series(2),
