@@ -99,7 +99,11 @@ function clean(html, slug) {
   });
   h = h.replace(/\[\/?[a-z_]+[^\]]*\]/g, '');
   h = h.replace(/<div[^>]*class="wp-block-yoast-seo-table-of-contents[\s\S]*?<\/div>/gi, '');
-  h = h.replace(/\sclass="(?!figure--)[^"]*"/g, '').replace(/\sstyle="[^"]*"/g, '').replace(/\sid="[^"]*"/g, '');
+  // Strip imported classes, styles and ids, but keep the site's own figure and exhibit components.
+  const KEEP_CLASS = /^(figure--|exhibit|versus|meter|type|timebar)/;
+  h = h.replace(/\sclass="([^"]*)"/g, (m, c) => (KEEP_CLASS.test(c) ? m : ''))
+       .replace(/\sstyle="[^"]*"/g, '')
+       .replace(/\sid="([^"]*)"/g, (m, id) => (/^ex\d/.test(id) ? m : ''));
   // LinkedIn / editor paste residue on anchors (tracking + hovercard attrs).
   h = h.replace(/\sdata-[a-z-]+="[^"]*"/g, '');
   // External anchors: open in new tab safely. Internal (/…) left alone.
