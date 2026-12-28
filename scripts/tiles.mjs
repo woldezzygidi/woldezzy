@@ -76,7 +76,7 @@ async function rasterise(svg, slug, widths, formats) {
 const tiles = [
   { slug: 'wallsmiths', title: 'Wallsmiths & Co', meta: 'SEO & content · Construction · UK' },
   { slug: 'catlives',   title: 'Catlives',        meta: 'Product marketing · Platform · UK' },
-  { slug: 'seogidi',    title: 'SEOGidi',         meta: 'Founder & CMO · AI-native SEO · 2022' },
+  { slug: 'seogidi',    title: 'SEOGidi',         meta: 'Founder & CEO · AI-native SEO · 2022' },
 ];
 for (const t of tiles) {
   await rasterise(tileSVG(t), t.slug, [960], ['avif', 'webp', 'jpg']);
